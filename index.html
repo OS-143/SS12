@@ -1,0 +1,42 @@
+<html>
+<body>
+
+<button onclick="f()">Print</button>
+
+<div id="d"></div>
+
+<script>
+function f()
+{
+    var x = new XMLHttpRequest();
+
+    x.onreadystatechange = function()
+    {
+        if(x.readyState==4 && x.status==200)
+        {
+            var t = "<table border=1>";
+            var a = x.responseText.split("\n");
+
+            for(var i=0;i<a.length;i++)
+            {
+                var r = a[i].split(",");
+                t += "<tr>";
+                for(var j=0;j<r.length;j++)
+                {
+                    t += "<td>"+r[j]+"</td>";
+                }
+                t += "</tr>";
+            }
+
+            t += "</table>";
+            document.getElementById("d").innerHTML = t;
+        }
+    };
+
+    x.open("GET","contact.dat",true);
+    x.send();
+}
+</script>
+
+</body>
+</html>
